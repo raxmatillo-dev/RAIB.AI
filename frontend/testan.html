@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAIB Cinematic Intro</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at center, #0f1c2e 0%, #08101c 70%);
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+        }
+
+        /* LOGO */
+        .logo {
+            font-size: 120px;
+            font-weight: 800;
+            color: #d6ecff;
+            display: flex;
+            letter-spacing: 40px;
+            /* wide at start */
+            position: relative;
+            transition: letter-spacing 1.2s cubic-bezier(.65, -0.2, .25, 1.5),
+                transform 1.2s ease;
+        }
+
+        /* Glow behind text */
+        .logo::after {
+            content: "";
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(120, 180, 255, 0.35), transparent 70%);
+            filter: blur(100px);
+            z-index: -1;
+        }
+
+        .logo span {
+            display: inline-block;
+            transition: all 1s ease;
+        }
+
+        /* Fade R & B */
+        .fade-out {
+            opacity: 0;
+            transform: translateY(-70px) scale(0.6);
+        }
+
+        /* FINAL AI FOCUS */
+        .focus-ai {
+            letter-spacing: 0px;
+            /* 🔥 VERY CLOSE */
+            transform: scale(1.4);
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h1 class="logo">
+        <span class="r">R</span>
+        <span class="ai">AI</span>
+        <span class="b">B</span>
+    </h1>
+
+    <script>
+        const r = document.querySelector('.r');
+        const b = document.querySelector('.b');
+        const logo = document.querySelector('.logo');
+
+        /* Fade R & B */
+        setTimeout(() => {
+            r.classList.add('fade-out');
+            b.classList.add('fade-out');
+        }, 1500);
+
+        /* Focus AI */
+        setTimeout(() => {
+            logo.classList.add('focus-ai');
+        }, 2500);
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAIB - Kids Learning Companion</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div class="stage">
+    <div class="horizon-scan"></div>
+    <div class="logo-wrap">
+      <span class="char r">R</span>
+      <div class="ai-core">
+        <span class="char a">A</span>
+        <span class="char i">I</span>
+      </div>
+      <span class="char b">B</span>
+    </div>
+  </div>
+
+  <div class="app-container" style="opacity: 0; animation: content-reveal 1.5s var(--ease-out) forwards 5.2s;">
+    <!-- Floating shapes for background fun -->
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+
+    <!-- Header -->
+    <header>
+      <div class="logo">
+        <span class="icon">🎓</span> RAIB
+      </div>
+      <button id="themeToggle" class="theme-toggle" aria-label="Toggle Dark Mode">
+        <span class="theme-icon">☀️</span>
+      </button>
+      <button id="resetBtn" class="home-btn hidden">🏠 Home</button>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+      <!-- Subject Selection View -->
+      <section id="subjectSelection" class="view active">
+        <div class="hero">
+          <h1>What do you want to learn today?</h1>
+          <p>Pick a subject and let's start an adventure!</p>
+        </div>
+
+        <div class="subject-grid">
+          <div class="card subject-card" data-subject="Geography" style="--accent: #4CC9F0;">
+            <div class="card-icon">🌍</div>
+            <h3>Geography</h3>
+          </div>
+          <div class="card subject-card" data-subject="Math" style="--accent: #F72585;">
+            <div class="card-icon">🧮</div>
+            <h3>Math</h3>
+          </div>
+          <div class="card subject-card" data-subject="English" style="--accent: #4361EE;">
+            <div class="card-icon">📚</div>
+            <h3>English</h3>
+          </div>
+          <div class="card subject-card" data-subject="Science" style="--accent: #7209B7;">
+            <div class="card-icon">🧬</div>
+            <h3>Science</h3>
+          </div>
+        </div>
+      </section>
+
+      <!-- More Background Shapes -->
+      <div class="shape shape-4"></div>
+      <div class="shape shape-5"></div>
+      <div class="shape shape-6"></div>
+
+      <!-- Chat / Interaction View -->
+      <section id="chatView" class="view">
+        <div class="chat-header">
+          <h2 id="currentSubjectTitle">Geography Explorer</h2>
+          <div class="mascot">🤖</div>
+        </div>
+
+        <div class="chat-area" id="chatArea">
+          <div class="message ai-message">
+            Hello! I'm your <span id="subjectNameSpan"></span> buddy. Ask me anything!
+          </div>
+        </div>
+
+        <div class="input-area">
+          <button id="micBtn" class="mic-btn" aria-label="Speak to ask">🎤</button>
+          <input type="text" id="questionInput" placeholder="Type or speak your question..." autocomplete="off">
+          <button id="askBtn" class="send-btn">
+            🚀 Ask
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+
+</html>

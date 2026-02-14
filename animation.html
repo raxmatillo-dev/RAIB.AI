@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAIB | The Academic Vanguard</title>
+    <style>
+        :root {
+            --mist: #fcfdfe;
+            --ocean-wash: #e7f5ff;
+            --ink: #020617;
+            --ai-glow: #0ea5e9;
+            --ease-titan: cubic-bezier(0.7, 0, 0.2, 1);
+            --ease-impact: cubic-bezier(0.1, 0.9, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body,
+        html {
+            width: 100%;
+            height: 100%;
+            background: #ffffff;
+            font-family: 'Inter', -apple-system, sans-serif;
+            overflow: hidden;
+        }
+
+        /* --- THE CINEMATIC STAGE --- */
+        .stage {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: var(--mist);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            animation: curtain-reveal 1s var(--ease-titan) forwards 4.2s;
+        }
+
+        /* Scene 0: The Scanner Beam */
+        .scanner {
+            position: absolute;
+            width: 1px;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, var(--ai-glow), transparent);
+            left: 50%;
+            opacity: 0;
+            animation: scan 1.2s var(--ease-titan) forwards;
+        }
+
+        /* --- THE TYPOGRAPHY (The Assembly) --- */
+        .logo-wrap {
+            display: flex;
+            align-items: center;
+            font-size: clamp(4rem, 20vw, 11rem);
+            font-weight: 900;
+            color: var(--ink);
+            perspective: 2000px;
+            letter-spacing: -0.05em;
+        }
+
+        .char {
+            display: inline-block;
+            opacity: 0;
+            filter: blur(30px);
+            transform: translate3d(var(--x), var(--y), var(--z)) rotateY(var(--ry));
+            animation: letter-impact 1.4s var(--ease-impact) forwards;
+        }
+
+        /* Kinetic scatter coordinates */
+        .r {
+            --x: -400px;
+            --y: -100px;
+            --z: 1000px;
+            --ry: -90deg;
+            animation-delay: 0.6s;
+        }
+
+        .a {
+            --x: -100px;
+            --y: 300px;
+            --z: -500px;
+            --ry: 45deg;
+            animation-delay: 0.8s;
+        }
+
+        .i {
+            --x: 100px;
+            --y: -300px;
+            --z: -500px;
+            --ry: -45deg;
+            animation-delay: 0.9s;
+        }
+
+        .b {
+            --x: 400px;
+            --y: 100px;
+            --z: 1000px;
+            --ry: 90deg;
+            animation-delay: 0.7s;
+        }
+
+        /* --- SCENE 2: THE SHOCKWAVE (R and B Expulsion) --- */
+        .r,
+        .b {
+            animation:
+                letter-impact 1.4s var(--ease-impact) forwards,
+                expel 1s var(--ease-titan) forwards 2.8s;
+        }
+
+        .r {
+            --dir: -150px;
+        }
+
+        .b {
+            --dir: 150px;
+        }
+
+        /* --- SCENE 3: AI SOVEREIGNTY --- */
+        .ai-core {
+            display: flex;
+            position: relative;
+            animation: ai-ascend 1.2s var(--ease-titan) forwards 3.1s;
+        }
+
+        /* The Bloom Halo */
+        .ai-core::before {
+            content: '';
+            position: absolute;
+            inset: -20px;
+            background: radial-gradient(circle, var(--ai-glow) 0%, transparent 70%);
+            opacity: 0;
+            filter: blur(20px);
+            animation: bloom 1s ease-out forwards 3.3s;
+        }
+
+        /* --- KEYFRAMES --- */
+        @keyframes scan {
+            0% {
+                left: 0%;
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                left: 100%;
+                opacity: 0;
+            }
+        }
+
+        @keyframes letter-impact {
+            to {
+                opacity: 1;
+                filter: blur(0);
+                transform: translate3d(0, 0, 0) rotateY(0deg);
+            }
+        }
+
+        @keyframes expel {
+            to {
+                transform: translateX(var(--dir)) scale(0.8);
+                opacity: 0;
+                filter: blur(20px);
+            }
+        }
+
+        @keyframes ai-ascend {
+            to {
+                color: var(--ai-glow);
+                transform: scale(1.1);
+                letter-spacing: 0.3em;
+            }
+        }
+
+        @keyframes bloom {
+            to {
+                opacity: 0.3;
+                transform: scale(1.5);
+            }
+        }
+
+        @keyframes curtain-reveal {
+            to {
+                transform: translateY(-100%);
+            }
+        }
+
+        /* --- POST-ANIMATION CONTENT --- */
+        .main-ui {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            opacity: 0;
+            background: linear-gradient(180deg, var(--ocean-wash) 0%, #ffffff 100%);
+            animation: content-in 1.2s ease-out forwards 4.5s;
+        }
+
+        @keyframes content-in {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .hero-block {
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: var(--ink);
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+        }
+
+        p {
+            font-size: 1.25rem;
+            color: #475569;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="stage">
+        <div class="scanner"></div>
+        <div class="logo-wrap">
+            <span class="char r">R</span>
+            <div class="ai-core">
+                <span class="char a">A</span>
+                <span class="char i">I</span>
+            </div>
+            <span class="char b">B</span>
+        </div>
+    </div>
+
+    <main class="main-ui">
+        <div class="hero-block">
+            <h1>Intelligence Evolved.</h1>
+            <p>Welcome to the vanguard of AI-assisted education. We provide high-achieving students with the
+                computational precision and scholarly structure required for true academic mastery.</p>
+        </div>
+    </main>
+
+</body>
+
+</html>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAIB | The Sovereign Standard</title>
+    <style>
+        :root {
+            --bg-base: #fdfdfd;
+            --ocean-mist: #e2f1ff;
+            --ink-black: #050a14;
+            --ai-electric: #007aff;
+            --ease-titan: cubic-bezier(0.9, 0, 0.1, 1);
+            --ease-impact: cubic-bezier(0.075, 0.82, 0.165, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body,
+        html {
+            width: 100%;
+            height: 100%;
+            background: #ffffff;
+            font-family: 'Inter', -apple-system, system-ui, sans-serif;
+            overflow: hidden;
+        }
+
+        /* --- THE ARCHITECTURAL STAGE --- */
+        .stage {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: var(--bg-base);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 2000px;
+        }
+
+        /* Scene 0: The Prismatic Horizon Scan */
+        .horizon-scan {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--ai-electric), #fff, var(--ai-electric), transparent);
+            filter: blur(2px);
+            opacity: 0;
+            animation: scan-pass 1.4s var(--ease-titan) forwards;
+        }
+
+        /* --- THE KINETIC ASSEMBLY (100% POWER) --- */
+        .logo-wrap {
+            display: flex;
+            align-items: center;
+            font-size: clamp(4rem, 22vw, 13rem);
+            font-weight: 900;
+            color: var(--ink-black);
+            transform-style: preserve-3d;
+            letter-spacing: -0.04em;
+        }
+
+        .char {
+            display: inline-block;
+            opacity: 0;
+            filter: blur(50px) brightness(2);
+            transform-style: preserve-3d;
+        }
+
+        /* 3D Implosion Logic: Letters materialize from deep Z-space and high-velocity rotation */
+        .r {
+            animation: assemble-r 1.8s var(--ease-impact) forwards 0.6s, shed-r 1.2s var(--ease-titan) forwards 3.2s;
+        }
+
+        .a {
+            animation: assemble-a 1.8s var(--ease-impact) forwards 0.8s;
+        }
+
+        .i {
+            animation: assemble-i 1.8s var(--ease-impact) forwards 0.9s;
+        }
+
+        .b {
+            animation: assemble-b 1.8s var(--ease-impact) forwards 0.7s, shed-b 1.2s var(--ease-titan) forwards 3.2s;
+        }
+
+        @keyframes assemble-r {
+            0% {
+                opacity: 0;
+                transform: translate3d(-800px, -200px, 1500px) rotateY(-120deg) rotateX(45deg);
+            }
+
+            100% {
+                opacity: 1;
+                filter: blur(0) brightness(1);
+                transform: translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg);
+            }
+        }
+
+        @keyframes assemble-a {
+            0% {
+                opacity: 0;
+                transform: translate3d(-100px, 600px, -2000px) rotateX(180deg);
+            }
+
+            100% {
+                opacity: 1;
+                filter: blur(0) brightness(1);
+                transform: translate3d(0, 0, 0) rotateX(0deg);
+            }
+        }
+
+        @keyframes assemble-i {
+            0% {
+                opacity: 0;
+                transform: translate3d(100px, -600px, -2000px) rotateX(-180deg);
+            }
+
+            100% {
+                opacity: 1;
+                filter: blur(0) brightness(1);
+                transform: translate3d(0, 0, 0) rotateX(0deg);
+            }
+        }
+
+        @keyframes assemble-b {
+            0% {
+                opacity: 0;
+                transform: translate3d(800px, 200px, 1500px) rotateY(120deg) rotateX(-45deg);
+            }
+
+            100% {
+                opacity: 1;
+                filter: blur(0) brightness(1);
+                transform: translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg);
+            }
+        }
+
+        /* --- SCENE 2: THE SHEDDING (Outer Shell Dissolves) --- */
+        @keyframes shed-r {
+            to {
+                transform: translate3d(-200px, 0, -500px) rotateY(-40deg);
+                opacity: 0;
+                filter: blur(30px);
+            }
+        }
+
+        @keyframes shed-b {
+            to {
+                transform: translate3d(200px, 0, -500px) rotateY(40deg);
+                opacity: 0;
+                filter: blur(30px);
+            }
+        }
+
+        /* --- SCENE 3: THE AI SINGULARITY --- */
+        .ai-core {
+            display: flex;
+            position: relative;
+            animation: singularity-focus 1.4s var(--ease-titan) forwards 3.3s;
+        }
+
+        /* The Luminous Core Pulse */
+        .ai-core::after {
+            content: 'AI';
+            position: absolute;
+            inset: 0;
+            color: transparent;
+            -webkit-text-stroke: 2px var(--ai-electric);
+            filter: blur(8px);
+            opacity: 0;
+            animation: pulse-ring 2s ease-out infinite 3.8s;
+        }
+
+        /* --- SCENE 4: THE ULTIMATE TRANSITION --- */
+        .stage {
+            animation: stage-shatter 1.4s var(--ease-titan) forwards 4.8s;
+        }
+
+        @keyframes scan-pass {
+            0% {
+                top: 0%;
+                opacity: 0;
+            }
+
+            40% {
+                opacity: 1;
+            }
+
+            100% {
+                top: 100%;
+                opacity: 0;
+            }
+        }
+
+        @keyframes singularity-focus {
+            to {
+                color: var(--ai-electric);
+                transform: scale(1.1);
+                letter-spacing: 0.4em;
+                text-shadow: 0 0 70px rgba(0, 122, 255, 0.4);
+            }
+        }
+
+        @keyframes pulse-ring {
+            0% {
+                transform: scale(1);
+                opacity: 0.6;
+            }
+
+            100% {
+                transform: scale(1.6);
+                opacity: 0;
+            }
+        }
+
+        @keyframes stage-shatter {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1.2);
+                opacity: 0;
+                visibility: hidden;
+                filter: blur(20px);
+            }
+        }
+
+        /* --- MAIN INTERFACE (POST-ANIMATION) --- */
+        .main-ui {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at center, #ffffff 0%, var(--ocean-mist) 100%);
+            opacity: 0;
+            transform: scale(0.9);
+            animation: ui-materialize 1.8s var(--ease-impact) forwards 5s;
+        }
+
+        @keyframes ui-materialize {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .hero-wrap {
+            text-align: center;
+            max-width: 900px;
+            padding: 0 2rem;
+        }
+
+        .tagline {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.6em;
+            color: var(--ai-electric);
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 8vw, 4.5rem);
+            font-weight: 800;
+            color: var(--ink-black);
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            margin-bottom: 2rem;
+        }
+
+        .description {
+            font-size: 1.25rem;
+            color: #4b5563;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="stage">
+        <div class="horizon-scan"></div>
+        <div class="logo-wrap">
+            <span class="char r">R</span>
+            <div class="ai-core">
+                <span class="char a">A</span>
+                <span class="char i">I</span>
+            </div>
+            <span class="char b">B</span>
+        </div>
+    </div>
+
+
+
+</body>
+
+</html>

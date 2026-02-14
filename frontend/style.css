@@ -1,0 +1,788 @@
+:root {
+    --navy-dark: #0A192F;
+    --navy-light: #112240;
+    /* Slightly lighter navy for contrast elements if needed */
+    --bg-color: #E6F0FF;
+    /* Very light blue background */
+    --white: #FFFFFF;
+    --text-primary: #0A192F;
+    --text-secondary: #5C6B7F;
+    --card-shadow: 0 10px 30px -10px rgba(10, 25, 47, 0.15);
+    --hover-shadow: 0 20px 40px -10px rgba(10, 25, 47, 0.25);
+    --font-main: 'Nunito', sans-serif;
+    --transition-speed: 0.3s;
+
+    /* Entrance Animation Variables */
+    --bg-canvas: #f0f7ff;
+    --ocean-light: #dcf0ff;
+    --accent-blue: #0369a1;
+    --ease-snap: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* Animation Vars from User Source */
+    --bg-base: #fdfdfd;
+    --ocean-mist: #e2f1ff;
+    --ink-black: #050a14;
+    --ai-electric: #007aff;
+    --ease-titan: cubic-bezier(0.9, 0, 0.1, 1);
+    --ease-impact: cubic-bezier(0.075, 0.82, 0.165, 1);
+}
+
+[data-theme="dark"] {
+    /* Lighest Navy Blue Theme */
+    --bg-color: #1e293b;
+    /* Slate 800 - Lighter Navy */
+    --white: #334155;
+    /* Slate 700 - Lighter Card Background */
+    --text-primary: #f8fafc;
+    /* Slate 50 */
+    --text-secondary: #cbd5e1;
+    /* Slate 300 */
+    --card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.3);
+    --hover-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.4);
+    --navy-dark: #38bdf8;
+    /* Sky 400 - Bright Accent for Dark Mode */
+    --accent-blue: #38bdf8;
+
+    /* Animation Overrides for Dark Mode */
+    --bg-base: #1e293b;
+    --ocean-mist: #0f172a;
+    /* Slate 900 for gradient end */
+    --ink-black: #f8fafc;
+    --ai-electric: #38bdf8;
+
+    /* Input & Chat overrides */
+    --user-msg-bg: #0ea5e9;
+    /* Sky 500 */
+    --user-msg-text: #ffffff;
+    --input-bg: #334155;
+
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+    background: transparent;
+    border: 2px solid var(--navy-dark);
+    color: var(--navy-dark);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    margin-right: 10px;
+}
+
+.theme-toggle:hover {
+    background: var(--navy-dark);
+    transform: rotate(180deg);
+}
+
+/* Adjust icon inside on hover if needed involved in rotate */
+.theme-toggle:hover .theme-icon {
+    /* If we used an SVG/emoji we could change color or filter here */
+    filter: invert(1);
+}
+
+[data-theme="dark"] .theme-toggle:hover .theme-icon {
+    filter: brightness(0);
+    /* Black icon on teal background */
+}
+
+/* Smooth Transition for Theme Switch */
+body,
+.card,
+.chat-area,
+.input-area,
+h1,
+h2,
+h3,
+p,
+span {
+    transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+/* --- THE ARCHITECTURAL STAGE --- */
+.stage {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: var(--bg-base);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 2000px;
+    animation: stage-shatter 1.4s var(--ease-titan) forwards 4.8s;
+}
+
+/* Scene 0: The Prismatic Horizon Scan */
+.horizon-scan {
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--ai-electric), #fff, var(--ai-electric), transparent);
+    filter: blur(2px);
+    opacity: 0;
+    animation: scan-pass 1.4s var(--ease-titan) forwards;
+}
+
+/* --- THE KINETIC ASSEMBLY (100% POWER) --- */
+.logo-wrap {
+    display: flex;
+    align-items: center;
+    font-size: clamp(4rem, 22vw, 13rem);
+    font-weight: 900;
+    color: var(--ink-black);
+    transform-style: preserve-3d;
+    letter-spacing: -0.04em;
+}
+
+.char {
+    display: inline-block;
+    opacity: 0;
+    filter: blur(50px) brightness(2);
+    transform-style: preserve-3d;
+}
+
+/* 3D Implosion Logic */
+.r {
+    animation: assemble-r 1.8s var(--ease-impact) forwards 0.6s, shed-r 1.2s var(--ease-titan) forwards 3.2s;
+}
+
+.a {
+    animation: assemble-a 1.8s var(--ease-impact) forwards 0.8s;
+}
+
+.i {
+    animation: assemble-i 1.8s var(--ease-impact) forwards 0.9s;
+}
+
+.b {
+    animation: assemble-b 1.8s var(--ease-impact) forwards 0.7s, shed-b 1.2s var(--ease-titan) forwards 3.2s;
+}
+
+@keyframes assemble-r {
+    0% {
+        opacity: 0;
+        transform: translate3d(-800px, -200px, 1500px) rotateY(-120deg) rotateX(45deg);
+    }
+
+    100% {
+        opacity: 1;
+        filter: blur(0) brightness(1);
+        transform: translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg);
+    }
+}
+
+@keyframes assemble-a {
+    0% {
+        opacity: 0;
+        transform: translate3d(-100px, 600px, -2000px) rotateX(180deg);
+    }
+
+    100% {
+        opacity: 1;
+        filter: blur(0) brightness(1);
+        transform: translate3d(0, 0, 0) rotateX(0deg);
+    }
+}
+
+@keyframes assemble-i {
+    0% {
+        opacity: 0;
+        transform: translate3d(100px, -600px, -2000px) rotateX(-180deg);
+    }
+
+    100% {
+        opacity: 1;
+        filter: blur(0) brightness(1);
+        transform: translate3d(0, 0, 0) rotateX(0deg);
+    }
+}
+
+@keyframes assemble-b {
+    0% {
+        opacity: 0;
+        transform: translate3d(800px, 200px, 1500px) rotateY(120deg) rotateX(-45deg);
+    }
+
+    100% {
+        opacity: 1;
+        filter: blur(0) brightness(1);
+        transform: translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg);
+    }
+}
+
+/* --- SCENE 2: THE SHEDDING --- */
+@keyframes shed-r {
+    to {
+        transform: translate3d(-200px, 0, -500px) rotateY(-40deg);
+        opacity: 0;
+        filter: blur(30px);
+    }
+}
+
+@keyframes shed-b {
+    to {
+        transform: translate3d(200px, 0, -500px) rotateY(40deg);
+        opacity: 0;
+        filter: blur(30px);
+    }
+}
+
+/* --- SCENE 3: THE AI SINGULARITY --- */
+.ai-core {
+    display: flex;
+    position: relative;
+    animation: singularity-focus 1.4s var(--ease-titan) forwards 3.3s;
+}
+
+.ai-core::after {
+    content: 'AI';
+    position: absolute;
+    inset: 0;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--ai-electric);
+    filter: blur(8px);
+    opacity: 0;
+    animation: pulse-ring 2s ease-out infinite 3.8s;
+}
+
+/* --- SCENE 4: FINAL TRANSITION --- */
+@keyframes scan-pass {
+    0% {
+        top: 0%;
+        opacity: 0;
+    }
+
+    40% {
+        opacity: 1;
+    }
+
+    100% {
+        top: 100%;
+        opacity: 0;
+    }
+}
+
+@keyframes singularity-focus {
+    to {
+        color: var(--ai-electric);
+        transform: scale(1.1);
+        letter-spacing: 0.4em;
+        text-shadow: 0 0 70px rgba(0, 122, 255, 0.4);
+    }
+}
+
+@keyframes pulse-ring {
+    0% {
+        transform: scale(1);
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: scale(1.6);
+        opacity: 0;
+    }
+}
+
+@keyframes stage-shatter {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1.2);
+        opacity: 0;
+        visibility: hidden;
+        filter: blur(20px);
+    }
+}
+
+@keyframes content-reveal {
+    from {
+        /* Matches the end of stage-shatter logic roughly, but we want a smooth entry */
+        transform: scale(0.95);
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* Background Shapes */
+.app-container {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.shape {
+    position: absolute;
+    border-radius: 50%;
+    z-index: -1;
+    opacity: 0.6;
+    animation: float 20s infinite ease-in-out;
+}
+
+.shape-1 {
+    width: 300px;
+    height: 300px;
+    background: linear-gradient(135deg, rgba(76, 201, 240, 0.2), rgba(67, 97, 238, 0.2));
+    top: -50px;
+    left: -100px;
+}
+
+.shape-2 {
+    width: 400px;
+    height: 400px;
+    background: linear-gradient(135deg, rgba(247, 37, 133, 0.15), rgba(114, 9, 183, 0.15));
+    bottom: -100px;
+    right: -100px;
+    animation-delay: -5s;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(30px, -30px);
+    }
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    margin-bottom: 40px;
+}
+
+.logo {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--navy-dark);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.home-btn {
+    background: var(--white);
+    border: 2px solid var(--navy-dark);
+    color: var(--navy-dark);
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-family: var(--font-main);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 1rem;
+}
+
+.home-btn:hover {
+    background: var(--navy-dark);
+    color: var(--white);
+    transform: translateY(-2px);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Subject Selection */
+.view {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.view.active {
+    display: block;
+    opacity: 1;
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    color: var(--navy-dark);
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+}
+
+.subject-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    padding: 10px;
+}
+
+.card {
+    background: var(--white);
+    border-radius: 25px;
+    padding: 30px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: var(--card-shadow);
+    transition: all var(--transition-speed);
+    border: 2px solid transparent;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: var(--hover-shadow);
+    border-color: var(--accent);
+}
+
+.card-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    transition: transform 0.3s;
+}
+
+.card:hover .card-icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.card h3 {
+    font-size: 1.5rem;
+    color: var(--navy-dark);
+    font-weight: 800;
+}
+
+/* Chat View */
+.chat-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.chat-header {
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.chat-header h2 {
+    font-size: 2rem;
+    color: var(--navy-dark);
+}
+
+.mascot {
+    font-size: 3rem;
+    animation: bounce 2s infinite;
+    display: inline-block;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.chat-area {
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 20px;
+    padding: 30px;
+    min-height: 400px;
+    max-height: 60vh;
+    overflow-y: auto;
+    margin-bottom: 20px;
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.message {
+    max-width: 80%;
+    padding: 15px 25px;
+    border-radius: 20px;
+    font-size: 1.1rem;
+    position: relative;
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.ai-message {
+    background: var(--white);
+    align-self: flex-start;
+    border-bottom-left-radius: 5px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    color: var(--text-primary);
+    border: 2px solid #E6F0FF;
+}
+
+.user-message {
+    background: var(--user-msg-bg, var(--navy-dark));
+    color: var(--user-msg-text, var(--white));
+    align-self: flex-end;
+    border-bottom-right-radius: 5px;
+    box-shadow: 0 4px 15px rgba(0, 51, 102, 0.2);
+}
+
+.input-area {
+    display: flex;
+    gap: 15px;
+    background: var(--white);
+    padding: 10px;
+    border-radius: 50px;
+    box-shadow: var(--card-shadow);
+}
+
+#questionInput {
+    flex: 1;
+    border: none;
+    padding: 15px 25px;
+    font-size: 1.1rem;
+    font-family: var(--font-main);
+    background: transparent;
+    outline: none;
+    color: var(--text-primary);
+    /* Ensure text follows theme */
+}
+
+/* Force white in dark mode explicitly if needed */
+[data-theme="dark"] #questionInput {
+    color: #ffffff;
+}
+
+#questionInput::placeholder {
+    color: var(--text-secondary);
+}
+
+#questionInput::placeholder {
+    color: var(--text-secondary);
+}
+
+.translation-separator {
+    margin: 10px 0;
+    border-top: 1px dashed rgba(0, 0, 0, 0.1);
+    width: 50%;
+}
+
+[data-theme="dark"] .translation-separator {
+    border-top-color: rgba(255, 255, 255, 0.2);
+}
+
+.translation-text {
+    font-size: 0.95rem;
+    font-style: italic;
+    color: var(--text-secondary);
+    margin-top: 5px;
+    display: block;
+}
+
+[data-theme="dark"] .translation-text {
+    color: #cbd5e1;
+    /* Light Slate */
+}
+
+/* Mic Button */
+.mic-btn {
+    background: transparent;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0 10px;
+    border-radius: 50%;
+    transition: all 0.3s;
+}
+
+.mic-btn:hover {
+    background: rgba(0, 0, 0, 0.05);
+    transform: scale(1.1);
+}
+
+.mic-btn.listening {
+    color: #ef4444;
+    /* Red when listening */
+    animation: pulse-red 1.5s infinite;
+}
+
+@keyframes pulse-red {
+    0% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+    }
+}
+
+/* TTS Button */
+.tts-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    margin-left: 10px;
+    opacity: 0.7;
+    transition: all 0.2s;
+    vertical-align: middle;
+}
+
+.tts-btn:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.tts-btn.speaking {
+    animation: wave 1s infinite;
+}
+
+@keyframes wave {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+.send-btn {
+    background: var(--navy-dark);
+    color: var(--white);
+    border: none;
+    padding: 10px 30px;
+    border-radius: 40px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.send-btn:hover {
+    transform: scale(1.05);
+    background: #0d213f;
+    /* Slightly lighter on hover */
+}
+
+.send-btn:active {
+    transform: scale(0.95);
+}
+
+/* Typing Indicator */
+.typing-dots {
+    display: inline-block;
+}
+
+.typing-dots span {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: var(--text-secondary);
+    border-radius: 50%;
+    margin-right: 4px;
+    animation: typing 1.4s infinite ease-in-out both;
+}
+
+.typing-dots span:nth-child(1) {
+    animation-delay: -0.32s;
+}
+
+.typing-dots span:nth-child(2) {
+    animation-delay: -0.16s;
+}
+
+@keyframes typing {
+
+    0%,
+    80%,
+    100% {
+        transform: scale(0);
+    }
+
+    40% {
+        transform: scale(1);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .subject-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .chat-area {
+        height: 60vh;
+    }
+}
